@@ -16,10 +16,9 @@ interface Props {
 const { title, description, jsonLd = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogVersion = createHash("sha256").update(readFileSync(`${process.cwd()}/public/og.png`)).digest("hex").slice(0, 10);
-const og = new URL(`${base}/og.png?v=${ogVersion}`, Astro.site);
-const OG_ALT =
-  "Touch grass. The Astro logo, two painted green hills under a yellow sun, standing in a painted morning meadow. Arc’s sidebar and Dia’s polish, on real Chromium, for the Mac.";
+const ogVersion = createHash("sha256").update(readFileSync(`${process.cwd()}/public/og.jpg`)).digest("hex").slice(0, 10);
+const og = new URL(`${base}/og.jpg?v=${ogVersion}`, Astro.site);
+const OG_ALT = "A child and a puppy watch the sunset beneath the blue Astro emblem.";
 ---
 
 <!doctype html>
@@ -47,6 +46,7 @@ const OG_ALT =
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={OG_ALT} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
     <meta name="twitter:image:alt" content={OG_ALT} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <link rel="preload" href={monaLatin} as="font" type="font/woff2" crossorigin />
