@@ -13,7 +13,10 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "shaders:check": "turbo run shaders:check",
-    "test": "turbo run test && node --no-warnings --test extras/raycast-astro/src/scripts.test.ts"
+    "test": "turbo run test && node --no-warnings --test extras/raycast-astro/src/scripts.test.ts",
+    "lint": "echo 'Astro has no linter yet: adopting Biome is an owner decision (AGENTS.md).' >&2 && exit 1",
+    "format": "echo 'Astro has no formatter yet: adopting Biome is an owner decision (AGENTS.md).' >&2 && exit 1",
+    "check": "pnpm run typecheck && pnpm run test"
   },
   "devDependencies": {
     "turbo": "^2.11.3",
