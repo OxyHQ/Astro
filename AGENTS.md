@@ -5,12 +5,22 @@ with an Expo + React Native shell. macOS today; Windows and Linux next.
 
 ## Commands
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
+Astro stays on pnpm and Turbo: `pnpm <name>` runs the same scripts. It has no linter or formatter
+yet (adopting Biome is an owner decision), so `lint` and `format` say so and fail, and `check` is
+typecheck and test. No CI or hook runs `check` yet: the workflows only build the macOS app.
+
 ```bash
 pnpm install
 pnpm dev          # Metro for the browser app
 pnpm macos        # run the macOS app
-pnpm typecheck
-pnpm test
 pnpm build
 pnpm shaders:check
 scripts/agent/build-app --as <you>                      # build the app
@@ -50,7 +60,7 @@ scripts/agent/await --pid <pid> -- <test>               # wait with a deadline
 
 ## Testing
 
-- Run typecheck and the tests of the package you changed (`pnpm test` runs all via turbo).
+- Run typecheck and the tests of the package you changed (`pnpm test` runs all via turbo; `pnpm check` runs both).
 - Done means: typecheck passes, the build passes, and you exercised the feature in a hidden instance (`docs/testing.md`).
   A JS-only change needs no app build; Metro reloads it.
 - Timing measurements run one at a time, interleaved with their control.
