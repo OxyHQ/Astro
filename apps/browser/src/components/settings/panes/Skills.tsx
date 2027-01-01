@@ -22,7 +22,7 @@ export function SkillsPane() {
     <View>
       <SectionHeader
         anchor="skills.list"
-        description="A skill is a set of instructions Chat follows: type / and its name in Chat or the command bar. Automatic skills also run when a request matches what they're for. They live in your Alia account, so they work everywhere you use Alia."
+        description="A skill is a set of instructions Chat follows: type / and its name in Chat or the command bar. Automatic skills also run when a request matches what they're for. They live in your Gemies account, so they work everywhere you use Gemies."
         action={ready ? <Button title="Manage Skills…" onPress={() => open("yours")} /> : undefined}
       />
       {ready ? (

@@ -52,8 +52,8 @@ const ROWS: Record<SettingsPane, Section[]> = {
         aiTidyDownloads: { title: "Tidy downloads", description: "Gives a finished download a clear name. Undo restores the original.", keywords: ["ai", "rename files", "downloads", "tidy"] },
         aiCommandBarChat: { title: "Send questions to Chat", description: `The command bar sends a question to Chat and a site or a search where it belongs. ${ON_MAC ? "⌃⌘↩" : "Ctrl+Alt+Enter"} always asks Chat.`, keywords: ["ai", "router", "chat", "command bar", "ask"] },
         aiVideoSummaries: { title: "Summarize YouTube videos", description: "Prepares a summary of the video you’re watching from its transcript, for Chat.", keywords: ["ai", "youtube", "transcript", "summary"] },
-        agentSites: { title: "Sites Alia can use", description: "Alia clicks and types on these sites without asking first. It still asks before buying, sending, deleting or submitting.", keywords: ["ai", "agent", "computer use", "act", "permissions", "sites"] },
-        aiManaged: { title: "Managed by your organization", description: "Your organization’s policy decides which sites Chat may read and whether Alia may act in your tabs.", keywords: ["ai", "policy", "dlp", "organization", "enterprise", "managed"] },
+        agentSites: { title: "Sites Gemies can use", description: "Gemies clicks and types on these sites without asking first. It still asks before buying, sending, deleting or submitting.", keywords: ["ai", "agent", "computer use", "act", "permissions", "sites"] },
+        aiManaged: { title: "Managed by your organization", description: "Your organization’s policy decides which sites Chat may read and whether Gemies may act in your tabs.", keywords: ["ai", "policy", "dlp", "organization", "enterprise", "managed"] },
         aiSharedSites: { title: "Sensitive sites you share", description: "Banking, health and password sites stay out of Chat unless you share them. These you always share.", keywords: ["ai", "privacy", "sensitive", "banking", "health", "dlp", "share"] },
       },
     },
@@ -117,7 +117,7 @@ const ROWS: Record<SettingsPane, Section[]> = {
       rows: {
         connections: {
           title: "Connected apps",
-          description: "Apps Chat can use when you ask, through your Alia account: your mail, calendar, documents and issues.",
+          description: "Apps Chat can use when you ask, through your Gemies account: your mail, calendar, documents and issues.",
           keywords: ["connect", "connectors", "integrations", "google calendar", "google drive", "notion", "github", "linear", "slack", "disconnect", "reconnect"],
         },
         manage: { title: "Apps page", description: "Every app, with its accounts, on its own page.", keywords: ["manage apps", "connect apps"] },
@@ -161,7 +161,7 @@ const ROWS: Record<SettingsPane, Section[]> = {
     {
       section: "Add skills",
       rows: {
-        gallery: { title: "Skills Gallery", description: "Skills from Alia and the people who publish theirs.", keywords: ["browse skills", "install", "add skill"] },
+        gallery: { title: "Skills Gallery", description: "Skills from Gemies and the people who publish theirs.", keywords: ["browse skills", "install", "add skill"] },
         builder: { title: "New Skill", description: "Describe it and Astro writes it, or write it yourself.", keywords: ["create skill", "skill builder", "write skill"] },
       },
     },

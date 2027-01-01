@@ -39,7 +39,7 @@ export const useAliaReady = () => {
 
 export class AliaUnavailable extends Error {
   constructor() {
-    super("Sign in with Oxy to use Alia.");
+    super("Sign in with Oxy to use Gemies.");
     this.name = "AliaUnavailable";
   }
 }

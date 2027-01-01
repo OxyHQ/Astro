@@ -240,7 +240,7 @@ function FailedRow({ failedTurn, onRetry }: { failedTurn: FailedTurn | null; onR
     <AiChatMessageLine block>
       <View accessibilityRole="alert" style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
         <AiChatMessageLine tone="secondary" selectable={false} style={{ flexShrink: 1 }}>
-          {failedTurn?.detail || (failedTurn?.partial ? "The answer was cut short." : "Alia couldn't answer that.")}
+          {failedTurn?.detail || (failedTurn?.partial ? "The answer was cut short." : "Gemies couldn't answer that.")}
         </AiChatMessageLine>
         {failedTurn?.retryable !== false && (
           <Button size="sm" appearance="subtle" tone="accent" onPress={onRetry}>

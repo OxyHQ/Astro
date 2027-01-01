@@ -141,7 +141,7 @@ function SignInToChat({ windowId, inTab }: { windowId: string; inTab: boolean })
         variant="compact"
         media="circle"
         icon={RiSparklingLine}
-        title="Chat with Alia"
+        title="Chat with Gemies"
         description="Ask about the page you're on, your tabs and files, or anything else. Chat uses your Oxy account."
         action={{ label: "Sign In with Oxy…", onPress: () => void signInWithOxy() }}
       />

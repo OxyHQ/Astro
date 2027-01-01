@@ -36,7 +36,7 @@ export const APPS: AppEntry[] = [
   { id: "slack", name: "Slack", description: "Channels and messages, with a Slack bot token", icon: "bubble.left", kind: "mcp", service: "slack", oauth: false },
 ];
 
-export const ALIA_CONNECTORS_URL = "https://alia.onl/settings/connectors";
+export const ALIA_CONNECTORS_URL = "https://gemies.ai/settings/connectors";
 
 type Raw = Record<string, unknown>;
 
@@ -144,7 +144,7 @@ export async function disconnect(app: AppEntry, connection: Connection) {
 
 export type OAuthReturn = { kind: "integration"; service: string; state: string; code: string } | { kind: "mcp"; state: string; code: string };
 
-const ALIA_APP_HOSTS = new Set(["alia.onl", "www.alia.onl"]);
+const ALIA_APP_HOSTS = new Set(["gemies.ai", "www.gemies.ai", "alia.onl", "www.alia.onl"]);
 
 export function oauthReturnOf(url: string): OAuthReturn | null {
   let u: URL;

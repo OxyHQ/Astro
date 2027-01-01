@@ -49,7 +49,7 @@ export async function consentToShare(
   const choice = await ask(windowId, {
     kind: "sensitive",
     tabs: [tab],
-    question: `Share ${sensitivity.host} with Alia?`,
+    question: `Share ${sensitivity.host} with Gemies?`,
     note: `It’s ${sensitiveKindName(sensitivity.kind)}. Its content stays on this device unless you share it.`,
     options: [
       { value: "allow", label: "Share in This Chat" },

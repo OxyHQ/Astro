@@ -54,7 +54,7 @@ export function AiFeaturesSection() {
         {chat ? <Row anchor="account.aiCommandBarChat">{toggle("aiCommandBarChat")}</Row> : null}
         {chat ? <Row anchor="account.aiVideoSummaries">{toggle("aiVideoSummaries")}</Row> : null}
       </Group>
-      {chat ? <SiteList anchor="account.agentSites" sites={settings.agentSites ?? []} empty="None yet: Alia asks the first time it acts on a site." onRemove={(host) => update({ agentSites: (settings.agentSites ?? []).filter((h) => h !== host) })} /> : null}
+      {chat ? <SiteList anchor="account.agentSites" sites={settings.agentSites ?? []} empty="None yet: Gemies asks the first time it acts on a site." onRemove={(host) => update({ agentSites: (settings.agentSites ?? []).filter((h) => h !== host) })} /> : null}
       {chat ? <SiteList anchor="account.aiSharedSites" sites={settings.aiSharedSites ?? []} empty="None." onRemove={(host) => update({ aiSharedSites: (settings.aiSharedSites ?? []).filter((h) => h !== host) })} /> : null}
       {chat && managed ? (
         <Group>

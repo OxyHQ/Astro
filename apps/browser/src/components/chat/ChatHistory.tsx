@@ -28,7 +28,7 @@ export async function deleteAllChats(all: Conversation[], remove: (id: string) =
   if (!all.length) return;
   const { confirmed } = await confirm({
     title: `Delete All ${all.length} Chats?`,
-    message: "They're deleted from your Alia account everywhere.",
+    message: "They're deleted from your Gemies account everywhere.",
     confirmTitle: "Delete All",
     destructive: true,
   });

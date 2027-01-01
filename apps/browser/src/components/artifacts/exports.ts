@@ -105,7 +105,7 @@ export async function printArtifact(windowId: string, artifact: Artifact): Promi
 
 export async function shareConversationLink(conversationId: string): Promise<string> {
   const r = await alia().post<{ token?: string; url?: string }>(`/v1/conversations/${encodeURIComponent(conversationId)}/share`, { ttlHours: 168 });
-  const url = r.data.url ?? (r.data.token ? `https://alia.onl/shared/${r.data.token}` : "");
+  const url = r.data.url ?? (r.data.token ? `https://gemies.ai/shared/${r.data.token}` : "");
   if (!url) throw new Error("No link came back.");
   await copyText(url);
   return url;

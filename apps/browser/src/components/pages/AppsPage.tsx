@@ -78,15 +78,15 @@ export function AppsPage({ tabId }: { tabId: string }) {
             {outcome === "connected" && <Admonition type="tip">Connected. Chat can use it now.</Admonition>}
             {outcome === "failed" && <Admonition type="error">That app couldn't be connected. Try again.</Admonition>}
             <Admonition type="info">
-              Your Oxy apps are built in. Inbox, Nilo and the rest of Oxy are part of Alia, under your Oxy account: Chat reads and acts in them without connecting anything.
+              Your Oxy apps are built in. Inbox, Nilo and the rest of Oxy are part of Gemies, under your Oxy account: Chat reads and acts in them without connecting anything.
             </Admonition>
             {loading ? <Loading variant="spinner" style={{ marginTop: 30 }} /> : shown.map((app) => <AppRow key={app.id} app={app} windowId={windowId} />)}
             <Text variant="body-2-regular" style={{ color: colors.textSecondary, marginTop: 6 }}>
-              Chat acts in a connected app with the account you connected, and only when you ask. Alia keeps the connection; disconnect it here or in Alia.
+              Chat acts in a connected app with the account you connected, and only when you ask. Gemies keeps the connection; disconnect it here or in Gemies.
             </Text>
             <View style={{ flexDirection: "row" }}>
               <Button appearance="plain" tone="accent" size="sm" onPress={() => useBrowser.getState().newTab(windowId, { url: ALIA_CONNECTORS_URL })}>
-                More Connectors in Alia…
+                More Connectors in Gemies…
               </Button>
             </View>
           </View>
@@ -152,7 +152,7 @@ function AppRow({ app, windowId }: { app: AppEntry; windowId: string }) {
           </Text>
         ) : !app.oauth ? (
           <Button appearance="outline" tone="neutral" size="sm" onPress={() => useBrowser.getState().newTab(windowId, { url: ALIA_CONNECTORS_URL })}>
-            Set Up in Alia…
+            Set Up in Gemies…
           </Button>
         ) : connections.length && !many ? null : (
           <Button

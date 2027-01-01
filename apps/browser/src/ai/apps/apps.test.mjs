@@ -126,6 +126,8 @@ test("Alia's OAuth return on alia.onl is finished by Astro with the person's ses
   assert.equal(apps.oauthReturnOf("https://evil.example/settings/integrations?service=x&int_oauth_state=s&int_oauth_code=c"), null);
   assert.equal(apps.oauthReturnOf("http://alia.onl/settings/connectors?mcp_oauth_state=s&mcp_oauth_code=c"), null);
   assert.deepEqual(apps.oauthReturnOf("https://alia.onl/settings/connectors?mcp_oauth_state=s2&mcp_oauth_code=c2"), { kind: "mcp", state: "s2", code: "c2" });
+  assert.deepEqual(apps.oauthReturnOf("https://gemies.ai/settings/connectors?mcp_oauth_state=s3&mcp_oauth_code=c3"), { kind: "mcp", state: "s3", code: "c3" });
+  assert.equal(apps.oauthReturnOf("https://gemies.ai.evil.example/settings/connectors?mcp_oauth_state=s&mcp_oauth_code=c"), null);
   calls.length = 0;
   assert.equal(await apps.completeOAuth(ret), false);
   await apps.connectUrl(apps.APPS.find((a) => a.id === "google-calendar"));

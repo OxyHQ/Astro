@@ -126,7 +126,7 @@ export function ChatComposer({
         { id: "currentTab", label: "Include Current Tab", icon: RiGlobalLine, checked: currentTab },
         ...(personalization === null
           ? []
-          : [{ id: "personalization", label: "Personalization", description: "Use what Alia knows about you", icon: RiUserLine, checked: personalization }]),
+          : [{ id: "personalization", label: "Personalization", description: "Use what Gemies knows about you", icon: RiUserLine, checked: personalization }]),
       ],
     },
   ];

@@ -168,7 +168,7 @@ export function skillProblem(input: Pick<SkillInput, "name" | "description" | "b
   return null;
 }
 
-export const ALIA_WEB = "https://alia.onl";
+export const ALIA_WEB = "https://gemies.ai";
 
 export const skillShareUrl = (skill: Pick<Skill, "_id">) => `${ALIA_WEB}/skills/${encodeURIComponent(skill._id)}`;
 
