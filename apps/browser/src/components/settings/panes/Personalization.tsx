@@ -56,7 +56,7 @@ export function PersonalizationPane() {
     <View>
       <SectionHeader
         title="About you"
-        description="Chat reads this with every message you send, in Astro and everywhere else you use Alia. Turn personalization off for one chat in its ⋯ menu."
+        description="Chat reads this with every message you send, in Astro and everywhere else you use Gemies. Turn personalization off for one chat in its ⋯ menu."
       />
       {error ? <Text style={{ fontSize: 12, color: "#FF453A", marginBottom: 8 }}>{error}</Text> : null}
       <Group>

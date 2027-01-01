@@ -73,7 +73,7 @@ export function SkillsPage({ tabId }: { tabId: string }) {
         <SignedOutState
           icon={RiSparklingLine}
           title="Sign in with Oxy to use skills"
-          description="Skills are saved prompts and step-by-step instructions you run with / in Chat or the command bar. They live in your Alia account."
+          description="Skills are saved prompts and step-by-step instructions you run with / in Chat or the command bar. They live in your Gemies account."
         />
       </View>
     );
@@ -186,7 +186,7 @@ function InstalledRow({ skill, mine, windowId, onEdit }: { skill: InstalledSkill
               /{skill.name}
             </Text>
             {published && mine && <Chip size="sm">Published</Chip>}
-            {skill.source === "builtin" && <Chip size="sm">Alia</Chip>}
+            {skill.source === "builtin" && <Chip size="sm">Gemies</Chip>}
           </View>
           <Text variant="body-2-regular" numberOfLines={2} style={{ color: colors.textSecondary }}>
             {skill.description}
@@ -198,7 +198,7 @@ function InstalledRow({ skill, mine, windowId, onEdit }: { skill: InstalledSkill
           ) : null}
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <Hint label="Alia may use this skill on her own when a request matches it">
+          <Hint label="Gemies may use this skill on its own when a request matches it">
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
               <Text variant="caption-1-medium" style={{ color: colors.textSecondary }}>
                 Automatic
@@ -323,7 +323,7 @@ function GalleryCard({ skill, installed, windowId }: { skill: Skill; installed: 
           </Text>
           <Text variant="caption-1-regular" numberOfLines={1} style={{ color: colors.textSecondary }}>
             /{skill.name}
-            {skill.publisher ? ` · ${skill.publisher}` : skill.source === "builtin" ? " · Alia" : ""}
+            {skill.publisher ? ` · ${skill.publisher}` : skill.source === "builtin" ? " · Gemies" : ""}
           </Text>
         </View>
       </View>
@@ -409,7 +409,7 @@ function SkillBuilder({ editing, prompt, onDone, windowId }: { editing: Skill | 
       setDescription(d.description);
       setBody(d.body);
     } catch (e) {
-      setError(aliaErrorMessage(e, "Alia couldn't draft it. Write it yourself, or try again."));
+      setError(aliaErrorMessage(e, "Gemies couldn't draft it. Write it yourself, or try again."));
     } finally {
       setDrafting(false);
     }
@@ -442,7 +442,7 @@ function SkillBuilder({ editing, prompt, onDone, windowId }: { editing: Skill | 
         {!editing && (
           <Card border="hairline" style={{ padding: 12 }} contentStyle={{ gap: 8 }}>
             <Textarea
-              label="Describe it, and Alia writes it"
+              label="Describe it, and Gemies writes it"
               value={idea}
               onValueChange={setIdea}
               placeholder="e.g. Turn a job posting into a tailored cover letter, asking me for my résumé first"
@@ -484,7 +484,7 @@ function SkillBuilder({ editing, prompt, onDone, windowId }: { editing: Skill | 
         </View>
         <Textarea
           label="When to use it"
-          hint="What it does and when. Alia matches requests against this, so use the words you'd say."
+          hint="What it does and when. Gemies matches requests against this, so use the words you'd say."
           value={description}
           onValueChange={setDescription}
           placeholder="Writes a cover letter for a job posting. Use when I ask for a cover letter or am on a job listing."
@@ -492,7 +492,7 @@ function SkillBuilder({ editing, prompt, onDone, windowId }: { editing: Skill | 
         />
         <Textarea
           label="Instructions"
-          hint="The steps Alia follows. A skill can take several steps: read the page, ask a question, search, then write."
+          hint="The steps Gemies follows. A skill can take several steps: read the page, ask a question, search, then write."
           value={body}
           onValueChange={setBody}
           placeholder={SKILL_TEMPLATE}

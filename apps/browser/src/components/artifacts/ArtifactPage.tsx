@@ -214,7 +214,7 @@ export function ArtifactPage({ tabId }: { tabId: string }) {
           tone="neutral"
           size="sm"
           leadingIcon={RiShare2Line}
-          onPress={() => void run(() => shareConversationLink(artifact.conversationId), "Link copied. It opens this chat on alia.onl for 7 days.")}
+          onPress={() => void run(() => shareConversationLink(artifact.conversationId), "Link copied. It opens this chat on gemies.ai for 7 days.")}
         >
           Share
         </Button>
@@ -253,7 +253,7 @@ export function ArtifactPage({ tabId }: { tabId: string }) {
           <View style={{ width: 300, borderLeftWidth: 1, borderColor: colors.borderLight, padding: 14, gap: 10 }}>
             <Text variant="body-semibold">Comments</Text>
             <Text variant="caption-1-regular" style={{ color: colors.textSecondary }}>
-              Select text to comment on it. Alia applies them all at once in a new version.
+              Select text to comment on it. Gemies applies them all at once in a new version.
             </Text>
             <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 8 }}>
               {comments.map((c) => (

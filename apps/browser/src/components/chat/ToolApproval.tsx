@@ -7,11 +7,11 @@ import { Favicon } from "../primitives";
 const QUESTION: Record<Approval["kind"], (n: number) => string> = {
   open: (n) => `Open ${n} tabs?`,
   close: (n) => (n === 1 ? "Close this tab?" : `Close ${n} tabs?`),
-  read: () => "Let Alia read this tab?",
-  act: () => "Let Alia use this site?",
+  read: () => "Let Gemies read this tab?",
+  act: () => "Let Gemies use this site?",
   confirm: () => "Allow this action?",
   fill: (n) => (n === 1 ? "Fill 1 field?" : `Fill ${n} fields?`),
-  sensitive: () => "Share this site with Alia?",
+  sensitive: () => "Share this site with Gemies?",
 };
 
 const ANSWERS: ApprovalOption[] = [

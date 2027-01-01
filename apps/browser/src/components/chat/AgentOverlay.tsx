@@ -42,10 +42,10 @@ export function AgentOverlay({ windowId, tabId, radius }: { windowId: string; ta
           <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: accent }} />
           <View style={{ flexShrink: 1, minWidth: 120 }}>
             <AgentProgressLoadingText variant="body-medium" testID="agent-status">
-              {run.status || "Alia is working…"}
+              {run.status || "Gemies is working…"}
             </AgentProgressLoadingText>
           </View>
-          <Button size="sm" appearance="subtle" tone="neutral" onPress={() => stopAgent(windowId)} testID="agent-stop" accessibilityLabel="Stop Alia">
+          <Button size="sm" appearance="subtle" tone="neutral" onPress={() => stopAgent(windowId)} testID="agent-stop" accessibilityLabel="Stop Gemies">
             Stop
           </Button>
         </Surface>

@@ -80,7 +80,7 @@ export function LibraryPage({ tabId }: { tabId: string }) {
     <View style={{ flex: 1 }}>
       <AiPageHeader title="Library" query={query} onQuery={setQuery} placeholder="Search chats and files" actions={ready ? dateMenu : null} />
       {!ready ? (
-        <SignedOutState icon={RiBookOpenLine} title="Sign in with Oxy to see your chats and files" description="Your Library keeps the chats you had with Alia in Astro and the files Chat made." />
+        <SignedOutState icon={RiBookOpenLine} title="Sign in with Oxy to see your chats and files" description="Your Library keeps the chats you had with Gemies in Astro and the files Chat made." />
       ) : (
         <>
           <View style={{ alignSelf: "center", marginBottom: 12 }}>
@@ -139,7 +139,7 @@ function LibraryResults({ view, query, range, windowId }: { view: LibraryView; q
                 searching
                   ? "Search looks in chat titles and messages, the links in them and the files Chat made."
                   : view === "chats"
-                    ? "Chats you have with Alia in Astro appear here."
+                    ? "Chats you have with Gemies in Astro appear here."
                     : "Reports, decks, dashboards, tables and code Chat makes appear here."
               }
             />
@@ -198,7 +198,7 @@ function ChatRow({ hit, now, windowId, onNote }: { hit: ChatHit; now: number; wi
   const { colors } = useTheme();
   const files = useLibrary((s) => s.index[hit.id]?.files.length ?? 0);
   const remove = async () => {
-    const { confirmed } = await confirm({ title: `Delete “${hit.title}”?`, message: "It's deleted from your Alia account everywhere.", confirmTitle: "Delete", destructive: true });
+    const { confirmed } = await confirm({ title: `Delete “${hit.title}”?`, message: "It's deleted from your Gemies account everywhere.", confirmTitle: "Delete", destructive: true });
     if (!confirmed) return;
     try {
       await deleteLibraryChat(hit.id);

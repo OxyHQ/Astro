@@ -53,7 +53,7 @@ export function AppsPane() {
     <View>
       <SectionHeader
         anchor="apps.connections"
-        description={`Chat uses these when you ask, through your Alia account, so a connection made here works in the Alia app too. Inbox, Nilo and the other Oxy apps need nothing: Chat already reaches them with your Oxy account.${loading ? " Loading your connections…" : ""}`}
+        description={`Chat uses these when you ask, through your Gemies account, so a connection made here works in the Gemies app too. Inbox, Nilo and the other Oxy apps need nothing: Chat already reaches them with your Oxy account.${loading ? " Loading your connections…" : ""}`}
       />
       {ready ? (
         <Group>
@@ -123,7 +123,7 @@ function AppConnectionRow({ app }: { app: AppEntry }) {
       {configured && first ? (
         <Button title="Disconnect" kind="destructive" disabled={busy} onPress={() => void run(() => disconnect(app, first), "It couldn't be disconnected.")} />
       ) : configured ? (
-        <Button title={app.oauth ? "Connect…" : "Set Up in Alia…"} disabled={busy} onPress={() => void connect()} />
+        <Button title={app.oauth ? "Connect…" : "Set Up in Gemies…"} disabled={busy} onPress={() => void connect()} />
       ) : null}
     </Row>
   );

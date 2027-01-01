@@ -76,7 +76,7 @@ test("the Skills API calls are Alia's own routes, and nothing is sent signed out
   assert.deepEqual(calls[2][2], { visibility: "public" });
   assert.equal(calls[4][2].name, "tldr");
   assert.equal(calls[6][2].query, "write");
-  assert.equal(skills.skillShareUrl({ _id: "abc" }), "https://alia.onl/skills/abc");
+  assert.equal(skills.skillShareUrl({ _id: "abc" }), "https://gemies.ai/skills/abc");
   useOxySession.setState({ account: null });
   off();
 });

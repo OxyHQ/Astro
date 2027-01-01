@@ -149,8 +149,8 @@ async function mayAct(windowId: string, tab: Tab, conversation: string | null): 
   const choice = await ask(windowId, {
     kind: "act",
     tabs: [describe(tab)],
-    question: `Let Alia use ${host}?`,
-    note: "Alia will click, type and scroll in this tab. It asks again before buying, sending, deleting or submitting anything.",
+    question: `Let Gemies use ${host}?`,
+    note: "Gemies will click, type and scroll in this tab. It asks again before buying, sending, deleting or submitting anything.",
     options: [
       { value: "allow", label: "Allow in This Chat" },
       { value: "always", label: "Always Allow on This Site" },
@@ -177,7 +177,7 @@ async function confirmConsequence(windowId: string, tab: Tab, consequence: Conse
   const choice = await ask(windowId, {
     kind: "confirm",
     tabs: [{ ...describe(tab), detail: what }],
-    question: `Let Alia ${what}?`,
+    question: `Let Gemies ${what}?`,
     note: `This looks like ${consequenceLabel(consequence.kind)} on ${hostOf(tab.url) || "this page"}.`,
     options: [
       { value: "allow", label: "Allow" },
@@ -222,8 +222,8 @@ async function enterFacts(tabId: string, ref: unknown) {
 const isTrue = (value: string) => /^(true|yes|on|checked|1|x|✓)$/i.test(value.trim());
 
 export async function runAgentTool(windowId: string, action: GemieHostAction): Promise<GemieHostOutcome> {
-  if (agentStopped(windowId)) return rejected("The person stopped Alia. Don't act in their tabs again until they ask.");
-  if (!contentPolicy().agent) return rejected("The person's organization doesn't allow Alia to act in their browser.");
+  if (agentStopped(windowId)) return rejected("The person stopped Gemies. Don't act in their tabs again until they ask.");
+  if (!contentPolicy().agent) return rejected("The person's organization doesn't allow Gemies to act in their browser.");
   const input = (action.input ?? {}) as Record<string, unknown>;
   const tab = resolveTab(windowId, input.tabId);
   if (!tab) return { outcome: "stale", detail: "That tab isn't open in this window." };
@@ -232,7 +232,7 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
   const share = shareStateOf(tab.url, key);
   if (share.state === "blocked") return rejected(`${share.sensitivity?.host ?? "This site"} is blocked for AI by the person's organization.`);
   if (share.state === "withheld" && !(await consentToShare(windowId, conversation, describe(tab)))) return rejected("The person didn't share this site.");
-  if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+  if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
 
   if (READING.has(action.name)) {
     if (!tabIsShared(windowId, tab.id) && share.state === "free" && !allowedInChat(key, "read")) {
@@ -241,9 +241,9 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
       if (choice === "always") allowInChat(key, "read");
     }
   } else if (action.name !== "fill_form" && !(await mayAct(windowId, tab, conversation))) {
-    return rejected("The person didn't allow Alia to act on this site.");
+    return rejected("The person didn't allow Gemies to act on this site.");
   }
-  if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+  if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
 
   try {
     switch (action.name) {
@@ -265,7 +265,7 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
         const text = typeof input.text === "string" ? input.text : undefined;
         beginStep(windowId, tab.id, text ? `Waiting for ${quote(text)}` : "Waiting for the page");
         const found = await waitFor(tab.id, text, typeof input.seconds === "number" ? input.seconds : 5, () => agentStopped(windowId));
-        if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+        if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
         return { outcome: "inline", detail: found ? "Done waiting." : "Timed out.", result: { found } };
       }
       case "click": {
@@ -273,7 +273,7 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
         const consequence = clickConsequence(facts);
         const what = `click ${quote(facts.label || facts.role || "this")}`;
         if (consequence && !(await confirmConsequence(windowId, tab, consequence, what))) return rejected("The person didn't allow that click.");
-        if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+        if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
         beginStep(windowId, tab.id, `Clicking ${quote(facts.label || facts.role || "")}`);
         await click(tab.id, input.ref, input.double === true);
         return { outcome: "inline", detail: `Clicked ${quote(facts.label || facts.role)}.`, result: await pageState(tab.id) };
@@ -281,12 +281,12 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
       case "type_text": {
         const text = typeof input.text === "string" ? input.text : "";
         const facts = await elementFacts(tab.id, input.ref);
-        if (facts.type === "password") return rejected("Alia doesn't type passwords; the person's password manager fills them.");
+        if (facts.type === "password") return rejected("Gemies doesn't type passwords; the person's password manager fills them.");
         const submit = input.submit === true;
         const consequence = submit ? enterConsequence(facts) : null;
         if (consequence && !(await confirmConsequence(windowId, tab, consequence, `type in ${quote(facts.label || "the field")} and submit`)))
           return rejected("The person didn't allow submitting.");
-        if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+        if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
         beginStep(windowId, tab.id, `Typing in ${quote(facts.label || "a field")}`);
         await typeText(tab.id, input.ref, text, input.clear !== false);
         if (submit) await press(tab.id, "Enter");
@@ -302,7 +302,7 @@ export async function runAgentTool(windowId: string, action: GemieHostAction): P
           if (consequence && !(await confirmConsequence(windowId, tab, consequence, `press Enter in ${quote(facts?.name || "the form")}`)))
             return rejected("The person didn't allow submitting.");
         }
-        if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+        if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
         beginStep(windowId, tab.id, `Pressing ${spec}`);
         if (input.ref !== undefined) await typeText(tab.id, input.ref, "", false);
         await press(tab.id, spec);
@@ -382,13 +382,13 @@ async function fillForm(windowId: string, tab: Tab, raw: unknown): Promise<Gemie
     }
     const label = facts.label || facts.role || field.ref;
     if (facts.type === "password" || facts.type === "file" || /\b(card ?number|cvv|cvc|security code)\b/i.test(label)) {
-      refused.push(`${label}: not filled by Alia`);
+      refused.push(`${label}: not filled by Gemies`);
       continue;
     }
     const kind = facts.tag === "select" ? "select" : facts.type === "checkbox" || facts.type === "radio" || /^(checkbox|radio|switch)$/.test(facts.role) ? "check" : "text";
     plans.push({ ref: field.ref, value: field.value, label, kind });
   }
-  if (!plans.length) return rejected(`Nothing Alia may fill: ${refused.join("; ")}.`);
+  if (!plans.length) return rejected(`Nothing Gemies may fill: ${refused.join("; ")}.`);
   const host = hostOf(tab.url) || "this page";
   const choice = await ask(windowId, {
     kind: "fill",
@@ -401,7 +401,7 @@ async function fillForm(windowId: string, tab: Tab, raw: unknown): Promise<Gemie
     ],
   });
   if (choice === "deny") return rejected("The person didn't want the form filled.");
-  if (agentStopped(windowId)) return rejected("The person stopped Alia.");
+  if (agentStopped(windowId)) return rejected("The person stopped Gemies.");
   const filled: string[] = [];
   const failed: string[] = [...refused];
   for (const plan of plans) {
